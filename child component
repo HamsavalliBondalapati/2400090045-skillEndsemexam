@@ -1,0 +1,15 @@
+import React from "react";
+
+function EventCard({ onBook }) {
+  console.log("Child component rendered");
+
+  return (
+    <div style={{ border: "1px solid gray", padding: "20px", marginTop: "20px" }}>
+      <h3>Music Concert 2025</h3>
+      <p>Location: Hyderabad</p>
+      <button onClick={onBook}>Book Event</button>
+    </div>
+  );
+}
+
+export default React.memo(EventCard);
