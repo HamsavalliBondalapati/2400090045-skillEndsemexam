@@ -1,0 +1,21 @@
+import React, { useCallback, useState } from "react";
+import EventCard from "./EventCard";
+
+export default function App() {
+  const [count, setCount] = useState(0);
+
+  const handleBookEvent = useCallback(() => {
+    console.log("Event booked successfully!");
+  }, []);
+
+  return (
+    <div style={{ padding: "20px" }}>
+      <h2>Event Booking Portal</h2>
+
+      <p>Render Count: {count}</p>
+      <button onClick={() => setCount(count + 1)}>Re-render Parent</button>
+
+      <EventCard onBook={handleBookEvent} />
+    </div>
+  );
+}
